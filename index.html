@@ -1,0 +1,311 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=1280">
+<title>ClaimMed Co | Australian Medical Billing &amp; Clinic Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--obs:#091B26;--jade1:#0B6E5D;--jade2:#139A82;--gold:#C8A46B;--gold2:#E7D3AD;--alb:#F8F7F4;--ink:#33424b;--muted:#64737b;--shadow:0 16px 40px -16px rgba(9,27,38,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(--alb);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.wrap{max-width:1160px;margin:0 auto;padding:0 40px}
+a{text-decoration:none;color:inherit}
+h1,h2,h3.serif{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-.02em}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--jade1)}
+.darkbg{background:var(--obs);position:relative;overflow:hidden}
+.darkbg:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(231,211,173,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(231,211,173,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 85%)}
+.glow1{position:absolute;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(19,154,130,.38),rgba(19,154,130,0) 65%);top:-260px;right:-140px;filter:blur(10px)}
+.glow2{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(200,164,107,.26),rgba(200,164,107,0) 65%);bottom:-280px;left:-120px}
+.rel{position:relative;z-index:2}
+
+/* header */
+header .nav{display:flex;align-items:center;justify-content:space-between;height:92px;border-bottom:1px solid rgba(231,211,173,.14)}
+.brand{display:flex;align-items:center;gap:13px}
+.brand .n{font-size:25px;letter-spacing:-.025em;line-height:1;color:#fff;font-weight:600}
+.brand .n span{font-weight:300;color:var(--gold)}
+.brand .t{margin-top:5px;font-size:8.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.links{display:flex;gap:32px;font-size:14.5px;font-weight:500;color:rgba(255,255,255,.78);align-items:center}
+.btn{display:inline-block;font-weight:700;padding:13px 24px;border-radius:999px;font-size:14.5px;letter-spacing:.01em}
+.btn.gold{background:linear-gradient(135deg,#E7D3AD,#C8A46B 55%,#B08D4F);color:#091B26;box-shadow:0 10px 30px -8px rgba(200,164,107,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.jade{background:linear-gradient(135deg,#139A82,#0B6E5D);color:#fff;box-shadow:0 10px 28px -8px rgba(19,154,130,.6)}
+.btn.glass{color:#fff;border:1px solid rgba(231,211,173,.45);background:rgba(255,255,255,.04)}
+.btn.lg{padding:16px 30px;font-size:16px}
+
+/* hero */
+.hero{padding:76px 0 120px}
+.hero .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.pill-e{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;border:1px solid rgba(231,211,173,.35);background:rgba(255,255,255,.04);color:var(--gold2);font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.pill-e i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+h1{font-size:62px;line-height:1.06;color:#fff;margin:24px 0 22px}
+h1 em{font-style:italic;color:var(--gold);font-weight:400}
+.lead{font-size:18px;line-height:1.7;color:rgba(255,255,255,.74);max-width:540px}
+.cta{display:flex;gap:14px;margin-top:34px}
+.micro{margin-top:22px;font-size:13.5px;color:rgba(255,255,255,.55);display:flex;gap:18px}
+.micro span:before{content:"✓";color:var(--gold);margin-right:7px;font-weight:700}
+
+/* glass dashboard */
+.glass{position:relative;border-radius:26px;padding:28px;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 40px 80px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+.glass:after{content:"";position:absolute;inset:-1px;border-radius:26px;padding:1px;background:linear-gradient(140deg,rgba(231,211,173,.55),rgba(255,255,255,0) 40%,rgba(19,154,130,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.ex{position:absolute;top:-12px;right:22px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold2);background:#0D2432;border:1px solid rgba(231,211,173,.4);padding:4px 10px;border-radius:999px}
+.g-top{display:flex;justify-content:space-between;align-items:flex-start}
+.g-lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:700}
+.g-kpi{font-family:'Fraunces',serif;font-size:44px;color:#fff;letter-spacing:-.02em;margin-top:6px;line-height:1}
+.g-kpi small{font-family:'Plus Jakarta Sans';font-size:15px;color:rgba(255,255,255,.6);font-weight:500;margin-left:6px}
+.rate{text-align:right}
+.rate .p{display:inline-block;margin-top:6px;padding:7px 12px;border-radius:999px;font-weight:700;font-size:14px;color:#E7D3AD;background:linear-gradient(135deg,rgba(19,154,130,.35),rgba(200,164,107,.22));border:1px solid rgba(231,211,173,.45)}
+.bars{display:flex;align-items:flex-end;gap:12px;height:150px;margin:26px 0 8px;padding-bottom:0;border-bottom:1px solid rgba(255,255,255,.1)}
+.bars div{flex:1;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#E7D3AD, #C8A46B 35%, #139A82 100%);opacity:.92}
+.months{display:flex;gap:12px;font-size:11px;color:rgba(255,255,255,.45);font-weight:600;letter-spacing:.08em}
+.months span{flex:1;text-align:center}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.chip{display:flex;justify-content:between;align-items:center;justify-content:space-between;padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);font-size:13.5px;color:#fff;font-weight:600}
+.chip b{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.chip b.paid{background:rgba(19,154,130,.28);color:#7FE3CF;border:1px solid rgba(19,154,130,.5)}
+.chip b.proc{background:rgba(200,164,107,.2);color:#E7D3AD;border:1px solid rgba(200,164,107,.45)}
+
+/* payer bar */
+.payers{background:#06141C;padding:24px 0 64px;border-top:1px solid rgba(231,211,173,.18);position:relative;z-index:3}
+.payers .wrap{display:flex;justify-content:space-between;align-items:center}
+.payers .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.payers .list{display:flex;gap:18px;align-items:center;color:rgba(255,255,255,.88);font-weight:600;font-size:15px}
+.payers .list i{font-style:normal;color:rgba(200,164,107,.7)}
+
+/* trust strip */
+.trustwrap{position:relative;z-index:4;margin-top:-40px}
+.trust{background:#fff;border-radius:18px;border-top:2px solid var(--gold);box-shadow:0 24px 50px -20px rgba(9,27,38,.22);display:grid;grid-template-columns:repeat(4,1fr);padding:24px 10px}
+.trust div{display:flex;align-items:center;justify-content:center;gap:11px;font-weight:600;font-size:14.5px;color:var(--obs);border-right:1px solid #EFEAE0}
+.trust div:last-child{border-right:0}
+.trust .ck{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#139A82,#0B6E5D);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+
+section{padding:92px 0}
+.shead{text-align:center;margin-bottom:48px}
+h2{font-size:44px;color:var(--obs);line-height:1.15;margin:12px 0 14px}
+h2 em{font-style:italic;color:var(--jade1)}
+.sub{font-size:16.5px;color:var(--muted);max-width:640px;margin:0 auto;line-height:1.65}
+
+/* pain */
+.pain{padding:78px 0 20px}
+.pain .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pc{background:#fff;border-radius:18px;padding:24px 22px;box-shadow:var(--shadow);border:1px solid #EFEAE0;border-left:3px solid var(--gold);font-size:15px;line-height:1.55;color:#2d3b43;font-weight:500}
+.pc b{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:30px;color:var(--gold);margin-bottom:8px;font-style:italic}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc{background:#fff;border-radius:22px;padding:30px;box-shadow:var(--shadow);border:1px solid #EFEAE0;display:flex;flex-direction:column}
+.svc .ic{width:54px;height:54px;border-radius:15px;background:linear-gradient(140deg,#139A82,#0B6E5D 70%,#094E42);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px -10px rgba(11,110,93,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.svc h3{font-family:'Fraunces',serif;font-weight:500;font-size:23px;color:var(--obs);margin:20px 0 10px;letter-spacing:-.01em}
+.svc p{font-size:14.5px;line-height:1.65;color:var(--muted);flex:1}
+.svc .op{align-self:flex-start;margin-top:18px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#8a6a32;background:#FBF6EC;border:1px solid var(--gold2);padding:6px 12px;border-radius:999px}
+
+/* software */
+.soft{background:#fff;border-top:1px solid #EFEAE0;border-bottom:1px solid #EFEAE0}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sgrp{background:var(--alb);border:1px solid #EFEAE0;border-radius:18px;padding:24px 20px}
+.sgrp .h{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--jade1);padding-bottom:12px;border-bottom:1px solid var(--gold2);margin-bottom:14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{background:#fff;border:1px solid #E6E0D3;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--obs);box-shadow:0 4px 10px -6px rgba(9,27,38,.15)}
+
+/* pricing */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.price{background:#fff;border-radius:24px;padding:34px 30px;box-shadow:var(--shadow);border:1px solid #EFEAE0;position:relative;display:flex;flex-direction:column}
+.price.feat{background:linear-gradient(165deg,#0D2432,#091B26 60%,#06141C);color:#fff;border:1px solid rgba(231,211,173,.35);box-shadow:0 30px 60px -24px rgba(9,27,38,.5)}
+.price .pt{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--jade1)}
+.price.feat .pt{color:var(--gold)}
+.price h3{font-family:'Fraunces',serif;font-weight:500;font-size:26px;color:var(--obs);margin:10px 0 20px}
+.price.feat h3{color:#fff}
+.prow{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-top:1px solid #EFEAE0;font-size:14.5px}
+.price.feat .prow{border-top-color:rgba(231,211,173,.18);color:rgba(255,255,255,.82)}
+.prow b{font-family:'Fraunces',serif;font-weight:500;font-size:26px;color:var(--obs)}
+.price.feat .prow b{color:var(--gold2)}
+.prow small{font-size:12.5px;color:var(--muted);font-weight:500}
+.price.feat .prow small{color:rgba(255,255,255,.55)}
+.zero{margin-top:auto;padding-top:18px}
+.zero span{display:inline-block;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;background:rgba(231,211,173,.14);border:1px solid rgba(231,211,173,.45);color:var(--gold2)}
+.note{margin-top:auto;padding-top:18px}
+.note span{display:inline-block;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;background:#FBF6EC;border:1px solid var(--gold2);color:#8a6a32}
+.pfoot{text-align:center;margin-top:30px;font-size:13.5px;color:var(--muted);line-height:1.6}
+
+/* steps */
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.steps:before{content:"";position:absolute;top:38px;left:16%;right:16%;height:2px;background:linear-gradient(90deg,#E7D3AD,#C8A46B,#E7D3AD)}
+.step{position:relative;text-align:center;padding:0 14px}
+.step .n{width:76px;height:76px;margin:0 auto 22px;border-radius:50%;background:var(--alb);padding:5px;background:linear-gradient(140deg,#F1E2C2,#C8A46B 50%,#A8844C);box-shadow:0 12px 26px -12px rgba(168,132,76,.6)}
+.step .n div{width:100%;height:100%;border-radius:50%;background:var(--obs);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:28px;border:2px solid rgba(255,255,255,.08)}
+.step h3{font-family:'Fraunces',serif;font-weight:500;font-size:24px;color:var(--obs);margin-bottom:10px}
+.step p{font-size:14.5px;line-height:1.65;color:var(--muted)}
+
+/* security + faq */
+.secfaq{background:#fff;border-top:1px solid #EFEAE0}
+.sf{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.sec{background:linear-gradient(165deg,#0D2432,#091B26);border-radius:24px;padding:36px 32px;color:#fff;border:1px solid rgba(231,211,173,.3);position:relative;overflow:hidden}
+.sec .eyebrow{color:var(--gold)}
+.sec h3{font-family:'Fraunces',serif;font-weight:500;font-size:30px;margin:12px 0 22px;letter-spacing:-.02em}
+.sec ul{list-style:none}
+.sec li{display:flex;gap:13px;padding:14px 0;border-top:1px solid rgba(231,211,173,.16);font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.82)}
+.sec li i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-size:11px;font-style:normal;font-weight:800;margin-top:1px}
+.faq h3{font-family:'Fraunces',serif;font-weight:500;font-size:30px;color:var(--obs);margin:12px 0 20px}
+.q{background:var(--alb);border:1px solid #EFEAE0;border-radius:16px;padding:18px 22px;margin-bottom:12px}
+.q .qt{display:flex;justify-content:space-between;font-weight:700;color:var(--obs);font-size:15.5px}
+.q .qt span{color:var(--gold);font-weight:400;font-size:20px;line-height:1}
+.q p{margin-top:7px;font-size:14.5px;color:var(--muted);line-height:1.55}
+
+/* cta */
+.ctaband{padding:0 0 0}
+.cta-card{position:relative;overflow:hidden;border-radius:30px;padding:64px 60px;background:linear-gradient(120deg,#091B26 0%,#0A2A33 45%,#0B6E5D 100%);border:1px solid rgba(231,211,173,.3);display:flex;justify-content:space-between;align-items:center;gap:40px;box-shadow:0 40px 80px -30px rgba(9,27,38,.5)}
+.cta-card .rays{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 70px),radial-gradient(circle at 85% 20%,rgba(231,211,173,.22),transparent 50%)}
+.cta-card h2{color:#fff;text-align:left;margin:12px 0 14px;font-size:42px}
+.cta-card h2 em{color:var(--gold)}
+.cta-card p{color:rgba(255,255,255,.75);font-size:16px;line-height:1.6}
+.cta-card .r{display:flex;flex-direction:column;gap:14px;align-items:stretch;flex:none;position:relative}
+.cta-card .mail{text-align:center;color:var(--gold2);font-weight:600;font-size:15px}
+footer{margin-top:80px;background:#06141C;color:rgba(255,255,255,.6);padding:34px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center}
+footer .brand .n{font-size:20px}
+</style></head><body>
+
+<div class="darkbg">
+<div class="glow1"></div><div class="glow2"></div>
+<header class="rel"><div class="wrap nav">
+ <div class="brand"><svg width="46" height="46" viewBox="0 0 64 64"><defs>
+<linearGradient id="jgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#139A82"/><stop offset="1" stop-color="#0B6E5D"/></linearGradient>
+<linearGradient id="gdh" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C8A46B"/><stop offset=".5" stop-color="#F1E2C2"/><stop offset="1" stop-color="#D9BC86"/></linearGradient>
+<mask id="mh"><rect width="64" height="64" fill="#fff"/><rect x="28.2" y="12" width="7.6" height="25" rx="1.2" fill="#000"/><rect x="19.5" y="20.7" width="25" height="7.6" rx="1.2" fill="#000"/></mask></defs>
+<path d="M32 2.5 L59 11.2 V31.5 C59 46.6 47.6 57.6 32 62.2 C16.4 57.6 5 46.6 5 31.5 V11.2 Z" fill="url(#jgh)" mask="url(#mh)"/>
+<path d="M32 6.6 L55.3 14.1 V31.5 C55.3 44.4 45.6 53.9 32 58.1 C18.4 53.9 8.7 44.4 8.7 31.5 V14.1 Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".9"/>
+<path d="M24.5 43.2 L31.2 50 L48.5 32.2" fill="none" stroke="#091B26" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24.5 43.2 L31.2 50 L48.5 32.2" fill="none" stroke="url(#gdh)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="n">ClaimMed <span>Co.</span></div><div class="t">Australian Medical Billing &amp; Clinic Admin</div></div></div>
+ <nav class="links"><a>Services</a><a>Software</a><a>Pricing</a><a>How It Works</a><a>FAQ</a><a class="btn gold">Book a Free Health Check</a></nav>
+</div></header>
+
+<section class="hero rel" style="padding-bottom:120px"><div class="wrap grid">
+ <div>
+  <div class="pill-e"><i></i>Australian Medical Billing &amp; Clinic Administration</div>
+  <h1>More time for your patients. <em>We'll look after the billing.</em></h1>
+  <p class="lead">ClaimMed Co handles Medicare, ECLIPSE, private health, DVA, WorkCover, TAC and NDIS claims — plus the admin behind them — so your team can focus on care. No software change. No lock-in.</p>
+  <div class="cta"><a class="btn gold lg">Book a Free 15-Min Billing Health Check</a><a class="btn glass lg">See Pricing</a></div>
+  <div class="micro"><span>Australian-based</span><span>Named PRODA access</span><span>$0 on uncollected claims</span></div>
+ </div>
+ <div class="glass">
+  <div class="ex">Example Clinic Preview</div>
+  <div class="g-top"><div><div class="g-lbl">Recovered This Month</div><div class="g-kpi">A$48,920 <small>collected</small></div></div>
+   <div class="rate"><div class="g-lbl">Clean Claim Rate</div><div class="p">99.4%</div></div></div>
+  <div class="bars"><div style="height:42%"></div><div style="height:55%"></div><div style="height:48%"></div><div style="height:66%"></div><div style="height:78%"></div><div style="height:92%"></div></div>
+  <div class="months"><span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span></div>
+  <div class="chips">
+   <div class="chip">Medicare <b class="paid">Paid</b></div>
+   <div class="chip">ECLIPSE <b class="paid">Paid</b></div>
+   <div class="chip">DVA <b class="proc">In review</b></div>
+   <div class="chip">WorkCover <b class="paid">Chased · Paid</b></div>
+  </div>
+ </div>
+</div></section>
+
+<div class="payers"><div class="wrap"><div class="lbl">We claim across</div><div class="list"><span>Medicare</span><i>·</i><span>ECLIPSE</span><i>·</i><span>Private Health Funds</span><i>·</i><span>DVA</span><i>·</i><span>WorkCover</span><i>·</i><span>TAC</span><i>·</i><span>NDIS</span></div></div></div>
+</div>
+
+<div class="trustwrap"><div class="wrap"><div class="trust">
+ <div><span class="ck">✓</span>Australian-based</div>
+ <div><span class="ck">✓</span>ABN 35 885 771 401</div>
+ <div><span class="ck">✓</span>Privacy Act &amp; Vic Health Records Act aligned</div>
+ <div><span class="ck">✓</span>No Lock-In Contracts</div>
+</div></div></div>
+
+<section class="pain"><div class="wrap">
+ <div class="shead" style="margin-bottom:32px"><div class="eyebrow">Clinic Pain Points</div><h2>Sound <em>familiar?</em></h2></div>
+ <div class="grid4">
+  <div class="pc"><b>01</b>WorkCover &amp; TAC invoices sitting unpaid for 60+ days</div>
+  <div class="pc"><b>02</b>Medicare &amp; ECLIPSE rejections piling up while reception handles patients</div>
+  <div class="pc"><b>03</b>New practitioners stuck waiting on Medicare provider numbers &amp; HICAPS setup</div>
+  <div class="pc"><b>04</b>DVA claiming limit dropping to 1 year on 1 July 2027 (aged claims at risk)</div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="shead"><div class="eyebrow">What We Do</div><h2>Billing and admin, <em>done properly.</em></h2><p class="sub">A dedicated Australian billing partner working inside the software you already use.</p></div>
+ <div class="services">
+  <div class="svc"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></div><h3>Medicare, Private Health, DVA, WorkCover &amp; NDIS Billing</h3><p>End-to-end claiming across Medicare, ECLIPSE, private health funds, DVA, WorkCover, TAC and NDIS — submitted, tracked and reconciled.</p><div class="op">Claims chased until paid</div></div>
+  <div class="svc"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/><path d="m10.3 9 1.2 1.2 2.3-2.4"/></svg></div><h3>Provider Registrations &amp; Credentialing</h3><p>PRODA/HPOS provider numbers, HICAPS Digital, Bupa, Medibank, HCF, nib and AHSA gap schemes, plus DVA, WorkCover and TAC setup for new practitioners.</p><div class="op">Practitioners billing sooner</div></div>
+  <div class="svc"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m8 10 2 2 4-4"/></svg></div><h3>Practice Software Support</h3><p>We work inside your existing practice software — Best Practice, MedicalDirector, Genie, Cliniko, Halaxy and more.</p><div class="op">Zero software change</div></div>
+  <div class="svc"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Rejection Recovery</h3><p>Rejected and returned claims are reviewed, corrected and resubmitted quickly, with the reason logged so it doesn't repeat.</p><div class="op">48h rejection follow-up</div></div>
+  <div class="svc"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h4"/></svg></div><h3>Clinic Admin</h3><p>Accounts, reconciliations, recalls, reminders and inbox admin handled by a reliable remote team on a flat monthly fee.</p><div class="op">Reception freed for patients</div></div>
+  <div class="svc"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Aged-Claims Cleanup</h3><p>Old unpaid claims reviewed and recovered before time limits close — including DVA claims ahead of the 2027 limit change.</p><div class="op">No win, no fee option</div></div>
+ </div>
+</div></section>
+
+<section class="soft"><div class="wrap">
+ <div class="shead"><div class="eyebrow">Supported Australian Software</div><h2>Works with the systems <em>you already run</em></h2><p class="sub">No migrations, no new logins for your patients — we plug into your current setup.</p></div>
+ <div class="sg">
+  <div class="sgrp"><div class="h">GP</div><div class="badges"><span class="badge">Best Practice</span><span class="badge">MedicalDirector (Pracsoft/Helix)</span></div></div>
+  <div class="sgrp"><div class="h">Specialist</div><div class="badges"><span class="badge">Genie</span><span class="badge">Gentu</span><span class="badge">Bluechip</span></div></div>
+  <div class="sgrp"><div class="h">Allied Health</div><div class="badges"><span class="badge">Cliniko</span><span class="badge">Halaxy</span><span class="badge">Tyro Health</span></div></div>
+  <div class="sgrp"><div class="h">Dental</div><div class="badges"><span class="badge">Dental4Windows</span><span class="badge">EXACT</span><span class="badge">Core Practice</span><span class="badge">Praktika</span><span class="badge">HICAPS Digital</span></div></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="shead"><div class="eyebrow">Transparent Pricing</div><h2>Clear fees. <em>No surprises.</em></h2><p class="sub">Choose full billing, flat-fee admin, or start with a free check.</p></div>
+ <div class="pricing">
+  <div class="price feat"><div class="pt">% of Collections</div><h3>Medical Billing</h3>
+   <div class="prow"><span>Allied Health &amp; Dental</span><b>3.5%</b></div>
+   <div class="prow"><span>GP</span><b>4.0%</b></div>
+   <div class="prow"><span>Specialists</span><b>4.25%</b></div>
+   <div class="prow"><span>$150k+/mo collections <small>· custom</small></span><b>3%</b></div>
+   <p style="font-size:13px;color:rgba(255,255,255,.6);margin-top:14px;line-height:1.55">Includes Medicare, ECLIPSE, WorkCover/TAC chasing, rejections &amp; reconciliation.</p>
+   <div class="zero"><span>$0 on uncollected claims</span></div></div>
+  <div class="price"><div class="pt">Monthly Flat Fee</div><h3>Clinic Admin</h3>
+   <div class="prow"><span>≈5 hrs/wk</span><b>$690</b></div>
+   <div class="prow"><span>≈10 hrs/wk</span><b>$1,290</b></div>
+   <div class="prow"><span>≈20 hrs/wk</span><b>$2,290<small>/mo</small></b></div>
+   <div class="prow"><span>Ad-hoc admin</span><b>$45<small>/hr</small></b></div>
+   <div class="note"><span>Month-to-month · no lock-in</span></div></div>
+  <div class="price"><div class="pt">Try Us First</div><h3>Start Risk-Free</h3>
+   <div class="prow"><span>15-Min Billing Health Check</span><b>Free</b></div>
+   <div class="prow"><span>Aged-Claims Cleanup <small>· up to 50 claims</small></span><b>$290<small> flat</small></b></div>
+   <div class="prow"><span>or of recovered funds</span><b>10%</b></div>
+   <div class="note"><span>No win, no fee</span></div></div>
+ </div>
+ <div class="pfoot">No GST charged (ABN 35 885 771 401) — direct 10% saving for non-GST clinics. Billed monthly in arrears via one-click Stripe Payment Link.</div>
+</div></section>
+
+<section class="soft"><div class="wrap">
+ <div class="shead"><div class="eyebrow">How It Works</div><h2>Up and running in <em>three steps</em></h2></div>
+ <div class="steps">
+  <div class="step"><div class="n"><div>1</div></div><h3>Free Billing Health Check</h3><p>A 15-minute chat to review your claims, rejections and aged debt — and show where money is sitting.</p></div>
+  <div class="step"><div class="n"><div>2</div></div><h3>Secure Onboarding</h3><p>We sign a Confidentiality &amp; Service Agreement and set up named access inside your software and PRODA.</p></div>
+  <div class="step"><div class="n"><div>3</div></div><h3>We Bill, You Care</h3><p>Claims submitted, rejections fixed and payments reconciled, with a clear monthly report.</p></div>
+ </div>
+</div></section>
+
+<section class="secfaq"><div class="wrap sf">
+ <div class="sec"><div class="eyebrow">Security &amp; Privacy</div><h3>Your patients' data stays protected.</h3>
+  <ul>
+   <li><i>✓</i><span>Victorian Health Records Act 2001 &amp; Australian Privacy Principles aligned</span></li>
+   <li><i>✓</i><span>Named logins + 2FA inside your software</span></li>
+   <li><i>✓</i><span>Zero patient data stored locally</span></li>
+   <li><i>✓</i><span>Confidentiality &amp; Service Agreement signed Day 1</span></li>
+  </ul></div>
+ <div class="faq"><div class="eyebrow">FAQ</div><h3>Questions clinics ask us</h3>
+  <div class="q"><div class="qt">Do we switch software?<span>−</span></div><p>No. We work inside the practice software you already use.</p></div>
+  <div class="q"><div class="qt">How do you access Medicare/HPOS?<span>−</span></div><p>Through a named PRODA delegation — never shared passwords.</p></div>
+  <div class="q"><div class="qt">What if a claim isn't paid?<span>−</span></div><p>$0 fee — we only charge on collected funds.</p></div>
+  <div class="q"><div class="qt">Are WorkCover, TAC, DVA &amp; NDIS included?<span>−</span></div><p>Yes, with no surcharge.</p></div>
+  <div class="q"><div class="qt">Is there a lock-in contract?<span>−</span></div><p>No, we're month-to-month.</p></div>
+ </div>
+</div></section>
+
+<section class="ctaband" style="padding:90px 0 0"><div class="wrap"><div class="cta-card"><div class="rays"></div>
+ <div class="rel"><div class="eyebrow" style="color:var(--gold2)">Free · No Obligation</div><h2>Ready to get paid <em>faster?</em></h2><p>Book a free 15-minute billing health check and see what your clinic could recover.</p></div>
+ <div class="r"><a class="btn gold lg" style="text-align:center">Book a Free Health Check</a><div class="mail">hello@claimmedco.com</div></div>
+</div></div></section>
+
+<footer><div class="wrap">
+ <div class="brand"><svg width="46" height="46" viewBox="0 0 64 64"><defs>
+<linearGradient id="jgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#139A82"/><stop offset="1" stop-color="#0B6E5D"/></linearGradient>
+<linearGradient id="gdf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C8A46B"/><stop offset=".5" stop-color="#F1E2C2"/><stop offset="1" stop-color="#D9BC86"/></linearGradient>
+<mask id="mf"><rect width="64" height="64" fill="#fff"/><rect x="28.2" y="12" width="7.6" height="25" rx="1.2" fill="#000"/><rect x="19.5" y="20.7" width="25" height="7.6" rx="1.2" fill="#000"/></mask></defs>
+<path d="M32 2.5 L59 11.2 V31.5 C59 46.6 47.6 57.6 32 62.2 C16.4 57.6 5 46.6 5 31.5 V11.2 Z" fill="url(#jgf)" mask="url(#mf)"/>
+<path d="M32 6.6 L55.3 14.1 V31.5 C55.3 44.4 45.6 53.9 32 58.1 C18.4 53.9 8.7 44.4 8.7 31.5 V14.1 Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".9"/>
+<path d="M24.5 43.2 L31.2 50 L48.5 32.2" fill="none" stroke="#091B26" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24.5 43.2 L31.2 50 L48.5 32.2" fill="none" stroke="url(#gdf)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="n">ClaimMed <span>Co.</span></div><div class="t">Australian Medical Billing &amp; Clinic Admin</div></div></div>
+ <div>ABN 35 885 771 401 · claimmedco.com · hello@claimmedco.com</div>
+ <div>© 2026 ClaimMed Co</div>
+</div></footer>
+</body></html>
