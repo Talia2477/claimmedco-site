@@ -175,19 +175,30 @@ h1 em.rec:after{content:"";position:absolute;left:-4px;right:-6px;bottom:.06em;h
 .glass{left:-150px;bottom: -44px;width:380px;padding:22px 26px}
 .glass .amt{font-size:58px}
 
-/* v8 Champagne-gold luxury accents */
-.eyebrow, .sec-eyebrow, .pill-gold { border-color: rgba(200,164,107,0.45) !important; }
-.cta-band .btn, .cta-card .btn, .pricing-card.featured .btn {
-  background: linear-gradient(135deg, #D9B77A 0%, #C8A46B 52%, #A88446 100%) !important;
+/* v12 Tasteful, Refined Champagne-Gold Luxury Accents */
+:root {
+  --gold-grad: linear-gradient(135deg, #E5C88B 0%, #C8A46B 52%, #A88446 100%);
+}
+.frame {
+  border: 2px solid #C8A46B !important;
+  box-shadow: 0 22px 54px -22px rgba(9,27,38,0.22) !important;
+}
+.glass {
+  border: 1.5px solid rgba(200,164,107,0.55) !important;
+}
+.ctacard {
+  border: 1.5px solid rgba(200,164,107,0.65) !important;
+}
+.ctacard a.btn, .ctaband a.btn {
+  background: var(--gold-grad) !important;
   color: #091B26 !important;
   border: none !important;
-  box-shadow: 0 10px 28px -8px rgba(200,164,107,0.55) !important;
 }
-.pricing-card.featured, .addon-card.featured {
-  border-color: rgba(200,164,107,0.65) !important;
+.b.feature, .a.hero7 {
+  border: 1.5px solid rgba(200,164,107,0.6) !important;
 }
-.step-num, .badge-num {
-  border: 1.5px solid #C8A46B !important;
+footer {
+  border-top: 1.5px solid rgba(200,164,107,0.5) !important;
 }
 
 </style></head><body>
