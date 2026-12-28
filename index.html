@@ -201,6 +201,16 @@ footer {
   border-top: 1.5px solid rgba(200,164,107,0.5) !important;
 }
 
+
+/* payment + contact links */
+a.btn,a.ghost,a.b2{text-decoration:none;cursor:pointer}
+a.b2{display:block;color:inherit}
+.pay-direct{margin:30px auto 0;max-width:760px;text-align:center;padding:26px 28px;border:1px solid rgba(200,164,107,.45);border-radius:24px;background:#fff}
+.pay-direct .pd-t{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A8844C}
+.pay-direct .pd-b{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.pay-direct .pd-n{margin-top:14px;font-size:13.5px;color:#33454E}
+.pay-direct .pd-n a,.ctacard .small a,footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+html{scroll-behavior:smooth}
 </style></head><body>
 
 <header><div class="wrap"><div class="brand"><svg class="mk" viewBox="0 0 64 64"><defs>
@@ -215,14 +225,14 @@ footer {
 <path d="M24.5 43.2 L31.2 50 L48.5 32.2" fill="none" stroke="#F8F7F4" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M24.5 43.2 L31.2 50 L48.5 32.2" fill="none" stroke="url(#gln)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bn">ClaimMed <span>Co.</span></div><div class="bt">Australian Medical Billing &amp; Clinic Admin</div></div></div>
 <div class="links"><span>Services</span><span>Specialist Services</span><span>Who We Help</span><span>Pricing</span><span>Security</span></div>
-<div class="btn sm">Book a Free Audit</div></div></header>
+<a class="btn sm" href="mailto:hello@claimmedco.com?subject=Free%20Revenue%20Audit">Book a Free Audit</a></div></header>
 
 <div class="hero"><div class="wrap">
 <div>
 <div class="pill"><i></i>Private billing advisory · Australia-wide</div>
 <h1><span class="nw">Every claim lodged.</span><br>Every dollar<br><em class="rec">recovered.</em></h1>
 <p class="lead">ClaimMed Co is the discreet back-office partner for GPs, specialists, allied health and dental practices — managing Medicare, private health, DVA, WorkCover, TAC and NDIS billing with the precision of an in-house revenue team.</p>
-<div class="acts"><div class="btn">Request a Free Revenue Audit →</div><div class="ghost">Explore Services</div></div>
+<div class="acts"><a class="btn" href="mailto:hello@claimmedco.com?subject=Free%20Revenue%20Audit">Request a Free Revenue Audit →</a><a class="ghost" href="#services">Explore Services</a></div>
 <div class="micro"><span>No software change</span><span>Australian-based</span><span>Monthly recovery reports</span></div>
 </div>
 <div class="photo">
@@ -240,7 +250,7 @@ footer {
 <div class="strip"><div class="wrap"><div class="k">Works inside your software</div>
 <div class="pms"><span>Best Practice</span><span>MedicalDirector</span><span>Genie</span><span>Cliniko</span><span>Halaxy</span><span>Zedmed</span><span>Pracsoft</span></div></div></div>
 
-<section><div class="wrap">
+<section id="services"><div class="wrap">
 <div class="shead"><div><div class="eb">Core Services</div><h2>A complete billing office,<br><em>without the overhead</em></h2></div><p>From daily claiming to reconciliation and reporting, we take the revenue cycle off your front desk so your team can focus on patients.</p></div>
 <div class="bento">
 <div class="b feature"><div class="top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></div></div><div class="h3wrap"><h3>Medical Billing<br>&amp; Claiming</h3><p>Bulk billing, patient claims, ECLIPSE in-patient and private health claims — lodged, tracked and reconciled across every payer.</p><div class="payers"><span>Medicare</span><span>Private Health</span><span>DVA</span><span>WorkCover</span><span>TAC</span><span>NDIS</span><span>ECLIPSE</span></div></div></div>
@@ -284,11 +294,16 @@ footer {
 <section><div class="wrap">
 <div class="shead center"><div class="eb">Pricing</div><h2>Plans built around <em>your</em> practice</h2><p>Indicative packages — final pricing tailored after your free revenue audit.</p></div>
 <div class="pg">
-<div class="pc"><div class="t">Essentials</div><h3>Boutique</h3><div class="who">Solo &amp; small practices · Custom quote</div><ul><li>Daily Medicare &amp; private claiming</li><li>Rejection follow-up</li><li>Payment reconciliation</li><li>Monthly summary report</li></ul><div class="b2">Get a Quote</div></div>
-<div class="pc hot"><div class="rib">Most popular</div><div class="t">Growth</div><h3>Practice</h3><div class="who">Growing multi-doctor clinics · Custom quote</div><ul><li>Everything in Boutique</li><li>DVA, WorkCover, TAC &amp; NDIS billing</li><li>Aged debt recovery</li><li>Virtual reception &amp; recalls</li><li>Monthly advisory report</li></ul><div class="b2">Book a Free Audit</div></div>
-<div class="pc"><div class="t">Premium</div><h3>Advisory</h3><div class="who">Group practices · Custom quote</div><ul><li>Everything in Practice</li><li>Dedicated billing lead</li><li>Credentialing for new doctors</li><li>Fee schedule &amp; gap optimisation</li><li>Quarterly revenue review</li></ul><div class="b2">Talk to Us</div></div>
+<div class="pc"><div class="t">Essentials</div><h3>Boutique</h3><div class="who">Solo &amp; small practices · Custom quote</div><ul><li>Daily Medicare &amp; private claiming</li><li>Rejection follow-up</li><li>Payment reconciliation</li><li>Monthly summary report</li></ul><a class="b2" href="mailto:hello@claimmedco.com?subject=Quote%20Request">Get a Quote</a></div>
+<div class="pc hot"><div class="rib">Most popular</div><div class="t">Growth</div><h3>Practice</h3><div class="who">Growing multi-doctor clinics · Custom quote</div><ul><li>Everything in Boutique</li><li>DVA, WorkCover, TAC &amp; NDIS billing</li><li>Aged debt recovery</li><li>Virtual reception &amp; recalls</li><li>Monthly advisory report</li></ul><a class="b2" href="mailto:hello@claimmedco.com?subject=Free%20Revenue%20Audit">Book a Free Audit</a></div>
+<div class="pc"><div class="t">Premium</div><h3>Advisory</h3><div class="who">Group practices · Custom quote</div><ul><li>Everything in Practice</li><li>Dedicated billing lead</li><li>Credentialing for new doctors</li><li>Fee schedule &amp; gap optimisation</li><li>Quarterly revenue review</li></ul><a class="b2" href="mailto:hello@claimmedco.com?subject=Enquiry">Talk to Us</a></div>
 </div>
 <div class="pnote">No GST applicable · Month-to-month options · Specialist services quoted separately</div>
+<div class="pay-direct">
+<div class="pd-t">Ready to start? Pay securely online</div>
+<div class="pd-b"><a class="btn" href="https://buy.stripe.com/8x26oJ3uA0fU43i2QlaEE00" target="_blank" rel="noopener">Priority Onboarding · A$295 →</a><a class="ghost" href="https://buy.stripe.com/8x2bJ3ghm5Ae1Vaez3aEE01" target="_blank" rel="noopener">Monthly Retainer · A$495/mo →</a></div>
+<div class="pd-n">Priority Clinic Onboarding &amp; Claims Recovery (one-off) · Monthly Billing &amp; Claims Retainer. Questions? Email <a href="mailto:hello@claimmedco.com">hello@claimmedco.com</a></div>
+</div>
 <div style="display:flex;justify-content:center;gap:40px;margin-top:34px;font-size:13.5px;color:#33454E;font-weight:500">
 <span style="display:flex;gap:10px;align-items:center"><span class="ico" style="width:36px;height:36px;border-radius:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>Secure remote access</span>
 <span style="display:flex;gap:10px;align-items:center"><span class="ico" style="width:36px;height:36px;border-radius:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg></span>Confidentiality agreements</span>
@@ -299,7 +314,7 @@ footer {
 
 <div class="ctaband"><div class="wrap"><div class="ctacard">
 <div><div class="eb" style="color:#BEF264">Free Revenue Health Check</div><h2 style="margin-top:12px">Find out what your practice<br>is <em>leaving behind</em></h2><p>A complimentary review of your claims, rejections and aged accounts — with no obligation.</p></div>
-<div class="right"><div class="btn">Book Your Free Audit →</div><span class="small">claimmedco.com · Melbourne, Victoria</span></div>
+<div class="right"><a class="btn" href="mailto:hello@claimmedco.com?subject=Free%20Revenue%20Audit">Book Your Free Audit →</a><span class="small"><a href="mailto:hello@claimmedco.com">hello@claimmedco.com</a> · Melbourne, Victoria</span></div>
 </div></div></div>
 
 <footer><div class="wrap"><div class="fg">
@@ -316,6 +331,6 @@ footer {
 <path d="M24.5 43.2 L31.2 50 L48.5 32.2" fill="none" stroke="url(#glf)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bn">ClaimMed <span>Co.</span></div><div class="bt">Australian Medical Billing &amp; Clinic Admin</div></div></div><p style="margin-top:16px;line-height:1.7;max-width:320px">Premium medical billing and clinic administration for Australian GPs, specialists, allied health and dental practices.</p></div>
 <div><h4>Services</h4><ul><li>Medical Billing</li><li>Debt Recovery</li><li>Credentialing</li><li>Virtual Reception</li></ul></div>
 <div><h4>Practices</h4><ul><li>General Practice</li><li>Specialists</li><li>Allied Health</li><li>Dental</li></ul></div>
-<div><h4>Contact</h4><ul><li>claimmedco.com</li><li>Melbourne, Victoria</li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:hello@claimmedco.com">hello@claimmedco.com</a></li><li>claimmedco.com</li><li>Melbourne, Victoria</li></ul></div>
 </div><div class="fb"><span>© 2026 ClaimMed Co · ABN 35 885 771 401</span><span>Privacy · Terms · Confidentiality</span></div></div></footer>
 </body></html>
