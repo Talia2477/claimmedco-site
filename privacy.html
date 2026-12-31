@@ -1,0 +1,538 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="How ClaimMed Co handles clinic and patient data."><title>How we handle your clinic and patient data | ClaimMed Co</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;background:#fff;font-family:Inter,sans-serif;color:#091B26;-webkit-font-smoothing:antialiased}
+.wrap{width:1280px;margin:0 auto}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:500}
+em{font-style:italic}
+.eb{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#08734A}
+/* header */
+header{background:rgba(255,255,255,.96);border-bottom:1px solid #E8ECE4}
+header .wrap{width:1376px;display:flex;align-items:center;justify-content:space-between;padding:22px 0 20px}
+.brand{flex-shrink:0;display:flex;align-items:center;gap:18px}
+.mk{width:80px;height:80px}
+.bn{white-space:nowrap;font-family:'Cormorant Garamond',serif;font-size:48px;color:#091B26;line-height:1}
+.bn span{color:#B08D4F;font-style:italic}
+.bt{white-space:nowrap;font-size:12px;letter-spacing:.18em;letter-spacing:.22em;text-transform:uppercase;color:#5E6B72;margin-top:8px;border-top:1px solid #E7D3AD;padding-top:5px}
+.links span{white-space:nowrap}
+.links{display:flex;gap:24px;font-size:17.5px;color:#1E3039;font-weight:500;align-self:flex-end;padding-bottom:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#34F59B,#34F59B);color:#0B3B2E;padding:14px 24px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 12px 26px -14px rgba(8,122,80,.8)}
+.btn.sm{white-space:nowrap;flex-shrink:0;padding:18px 30px;font-size:16.5px;letter-spacing:.08em;background:linear-gradient(135deg,#D9B77A 0%,#C8A46B 50%,#A88446 100%);color:#091B26;box-shadow:0 14px 30px -14px rgba(168,132,70,.85),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn.dark{background:#091B26;color:#B8FCD9;box-shadow:none}
+.ghost{display:inline-flex;align-items:center;padding:14px 22px;border-radius:999px;border:1px solid #C9D6BE;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#091B26}
+/* hero */
+.hero{position:relative;background:radial-gradient(1150px 820px at 0% 0%,rgba(52,245,155,.36) 0%,rgba(52,245,155,.22) 35%,rgba(52,245,155,.08) 58%,transparent 78%),#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:56px;align-items:center;padding:64px 0 72px}
+.pill{display:inline-flex;align-items:center;gap:14px;background:#F0FEF7;border:1.5px solid #34F59B;padding:14px 28px;border-radius:999px;font-size:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#075E3E}
+.pill i{width:11px;height:11px;border-radius:50%;background:#34F59B;box-shadow:0 0 0 6px rgba(52,245,155,.35)}
+h1{font-size:84px;line-height:.98;letter-spacing:-.015em;margin:24px 0 22px}
+h1 em{color:#087A50}
+.lead{font-size:18px;line-height:1.65;color:#46565F;max-width:520px;font-weight:300}
+.acts{display:flex;gap:14px;margin-top:34px}
+.micro{display:flex;gap:26px;margin-top:34px;font-size:13px;color:#33454E;font-weight:500}
+.micro span:before{content:"✓";color:#087A50;font-weight:800;margin-right:8px}
+.photo{position:relative}
+.frame{position:relative;border-radius:28px;overflow:hidden;height:600px;box-shadow:0 50px 90px -40px rgba(9,27,38,.45);border:8px solid #fff;outline:1px solid #E6EADF}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:100% 50%;display:block}
+.frame:after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 60%,rgba(9,27,38,.18))}
+.arch{position:absolute;right:-26px;top:-26px;width:220px;height:220px;border-radius:50% 50% 0 50%;background:linear-gradient(135deg,#B8FCD9,#34F59B);z-index:-1;opacity:.8}
+.glass{position:absolute;left:-56px;bottom:36px;width:430px;background:rgba(255,255,255,.84);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.95);border-radius:24px;padding:28px 32px;box-shadow:0 30px 60px -24px rgba(9,27,38,.45)}
+.glass .lbl{font-size:13.5px;letter-spacing:.16em;text-transform:uppercase;color:#5E6B72;font-weight:600}
+.glass .amt{font-family:'Cormorant Garamond',serif;font-size:66px;font-weight:600;line-height:1;margin:6px 0 2px;color:#091B26}
+.glass .sub{font-size:16px;color:#46565F}
+.glass .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid rgba(9,27,38,.08)}
+.glass .chip{background:#DCFCE7;color:#15803D;font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px}
+.spark{display:flex;align-items:flex-end;gap:6px;height:48px}
+.spark b{width:10px;border-radius:2px;background:linear-gradient(180deg,#34F59B,#34F59B)}
+.tag2{position:absolute;right:26px;top:26px;background:rgba(9,27,38,.72);color:#fff;backdrop-filter:blur(10px);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+/* dark trust strip */
+.strip{background:#091B26;color:#fff}
+.strip .wrap{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;padding:26px 0}
+.strip .k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#34F59B;font-weight:700;white-space:nowrap}
+.pms{display:flex;justify-content:space-between;align-items:center}
+.pms span{font-family:'Cormorant Garamond',serif;font-size:24px;color:#E6ECEF;opacity:.9}
+.trustline{display:flex;gap:34px;margin-top:0}
+/* sections */
+section{padding:84px 0}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;gap:40px}
+.shead h2{font-size:58px;line-height:1.02;margin-top:10px}
+.shead h2 em{color:#087A50}
+.shead p{max-width:400px;font-size:16px;line-height:1.65;color:#5E6B72;font-weight:300}
+.shead.center{display:block;text-align:center}
+.shead.center p{margin:14px auto 0}
+/* bento services */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:18px}
+.b{position:relative;background:#F6F8F5;border:1px solid #E6EBDF;border-radius:22px;padding:28px;overflow:hidden;display:flex;flex-direction:column}
+.b h3{font-size:28px;line-height:1.08;margin:auto 0 8px}
+.b p{font-size:14px;line-height:1.6;color:#5E6B72}
+.ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#fff;color:#075E3E;border:1px solid #D9E8BE;box-shadow:0 6px 14px -8px rgba(9,27,38,.25)}
+.ico svg{width:22px;height:22px}
+.b.feature{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#0B3B2E,#091B26);color:#fff;border:0;padding:36px}
+.b.feature h3{font-size:46px;margin:0 0 12px}
+.b.feature p{color:#C9D6CF;font-size:16px;max-width:420px}
+.b.feature .ico{background:rgba(52,245,155,.16);border-color:rgba(52,245,155,.4);color:#34F59B}
+.b.feature .top{display:flex;justify-content:space-between;align-items:flex-start}
+.b.feature .h3wrap{margin-top:auto}
+.payers{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.payers span{font-size:12px;font-weight:600;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(52,245,155,.35);color:#DDFCEF}
+.b.lime{background:linear-gradient(150deg,#DDFCEF,#B8FCD9);border-color:#34F59B}
+.b.lime p{color:#3B4B42}
+.b.wide{grid-column:span 2}
+.b.tall{grid-row:span 2}
+.mini{margin-top:auto;display:flex;align-items:flex-end;gap:6px;height:70px}
+.mini i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#34F59B,#34F59B)}
+.b.tall h3{margin-top:auto}
+/* sectors band */
+.who{background:#F6F8F5}
+.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.seg{background:#fff;border-radius:22px;padding:28px;border:1px solid #E6EBDF;position:relative;overflow:hidden}
+.seg:after{content:"";position:absolute;right:-40px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(52,245,155,.35),transparent 70%)}
+.seg .no{font-family:'Cormorant Garamond',serif;font-size:18px;color:#34F59B;font-weight:600}
+.seg h3{font-size:30px;margin:10px 0 12px}
+.seg ul{list-style:none;font-size:14px;line-height:2;color:#46565F}
+.seg li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#34F59B;margin-right:10px;vertical-align:middle}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.st{position:relative;padding:26px 26px 28px;border-radius:22px;border:1px solid #E6EBDF;background:#fff}
+.st .n{font-family:'Cormorant Garamond',serif;font-size:54px;line-height:1;color:#34F59B;font-weight:600}
+.st h3{font-size:26px;margin:12px 0 6px}
+.st p{font-size:14px;line-height:1.6;color:#5E6B72}
+/* addons bento */
+.adds{background:#F6F8F5}
+.ab{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:225px;gap:18px}
+.a{position:relative;background:#fff;border:1px solid #E3EADB;border-radius:22px;padding:26px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 36px -32px rgba(9,27,38,.35)}
+.a .num{position:absolute;top:22px;right:24px;font-family:'Cormorant Garamond',serif;font-size:22px;color:#9FBE72}
+.a h3{font-size:26px;line-height:1.08;margin:auto 0 8px}
+.a p{font-size:13.5px;line-height:1.55;color:#5E6B72}
+.m{align-self:flex-start;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:#DDFCEF;color:#075E3E}
+.a.hero7{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#B8FCD9 0%,#34F59B 45%,#34F59B 100%);border:0;padding:38px}
+.a.hero7 h3{font-size:48px;margin:0 0 14px;color:#0B3B2E}
+.a.hero7 p{font-size:16px;color:#1F3D1A;max-width:440px}
+.a.hero7 .top{display:flex;justify-content:space-between}
+.a.hero7 .ico{background:#fff;border-color:#fff}
+.a.hero7 .h3wrap{margin-top:auto}
+.a.hero7 .m{background:#0B3B2E;color:#B8FCD9;font-size:13px;padding:10px 18px}
+.a.hero7 .big{position:absolute;right:-30px;bottom:-70px;font-family:'Cormorant Garamond',serif;font-size:260px;color:rgba(11,59,46,.08);line-height:1}
+.a.tall{grid-row:span 2}
+.a.dark{background:#091B26;border:0;color:#fff}
+.a.dark p{color:#B9C6CC}
+.a.dark .ico{background:rgba(52,245,155,.14);border-color:rgba(52,245,155,.35);color:#34F59B}
+.a.dark .num{color:#6E8B45}
+.a.dark .m{background:rgba(52,245,155,.18);color:#B8FCD9}
+.a.soft{background:#F0FEF7;border-color:#B8FCD9}
+/* pricing */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pc{background:#fff;border:1px solid #E3EADB;border-radius:24px;padding:34px 32px;display:flex;flex-direction:column}
+.pc .t{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#08734A}
+.pc h3{font-size:38px;margin:6px 0 4px}
+.pc .who{font-size:14px;color:#5E6B72}
+.pc ul{list-style:none;margin:22px 0 26px;font-size:14.5px;line-height:2.05;color:#33454E}
+.pc li:before{content:"✓";color:#087A50;font-weight:800;margin-right:10px}
+.pc .b2{margin-top:auto;text-align:center;padding:14px;border-radius:999px;border:1px solid #0B3B2E;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.pc.hot{background:#091B26;color:#fff;border:0;box-shadow:0 40px 70px -36px rgba(9,27,38,.6);position:relative}
+.pc.hot .who,.pc.hot ul{color:#C9D6CF}
+.pc.hot .t{color:#34F59B}
+.pc.hot .b2{background:linear-gradient(135deg,#34F59B,#34F59B);border:0;color:#0B3B2E}
+.pc.hot .rib{position:absolute;top:26px;right:26px;background:#34F59B;color:#0B3B2E;font-size:11px;font-weight:800;letter-spacing:.12em;padding:6px 12px;border-radius:999px;text-transform:uppercase}
+.pnote{text-align:center;margin-top:22px;font-size:13px;color:#6B7A72}
+/* CTA */
+.ctaband{padding:0 0 84px}
+.ctacard{position:relative;border-radius:32px;overflow:hidden;background:#091B26;color:#fff;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;padding:64px 68px;gap:40px}
+.ctacard:before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(52,245,155,.55),transparent 65%)}
+.ctacard h2{font-size:62px;line-height:1;position:relative}
+.ctacard h2 em{color:#34F59B}
+.ctacard p{color:#C9D6CF;font-size:17px;margin-top:16px;position:relative;font-weight:300}
+.ctacard .right{position:relative;text-align:right}
+.ctacard .btn{font-size:14px;padding:18px 30px}
+.ctacard .small{display:block;margin-top:14px;font-size:13px;color:#9FB0B7}
+footer{background:#F6F8F5;border-top:1px solid #E6EBDF;padding:48px 0 30px;font-size:13.5px;color:#4B5A63}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+footer h4{color:#08734A;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;font-weight:700}
+footer li{list-style:none;line-height:2}
+.fb{display:flex;justify-content:space-between;border-top:1px solid #D9E8BE;margin-top:34px;padding-top:20px;font-size:12px}
+
+.bento{grid-template-rows:repeat(3,210px);grid-auto-rows:auto}
+.b.feature{grid-column:1/3;grid-row:1/3}
+.rej{grid-column:3/5;grid-row:1}
+.rep{grid-column:3;grid-row:2/4}
+.pay{grid-column:4;grid-row:2}
+.prov{grid-column:4;grid-row:3}
+.virt{grid-column:1/3;grid-row:3}
+.ab{grid-template-rows:repeat(3,225px);grid-auto-rows:auto}
+.a.hero7{grid-column:1/3;grid-row:1/3}
+.s2{grid-column:3;grid-row:1}.s3{grid-column:4;grid-row:1}
+.s5{grid-column:3;grid-row:2}.s4{grid-column:4;grid-row:2/4}
+.s6{grid-column:1;grid-row:3}.s7{grid-column:2/4;grid-row:3}
+.m{display:inline-block}
+.a.hero7 .m{display:inline-block}
+
+/* v7 */
+h1{font-size:80px}
+h1 .nw{white-space:nowrap}
+h1 em.rec{font-style:italic;font-weight:700;color:#075E3E;position:relative;display:inline-block;background:linear-gradient(90deg,#075E3E 0%,#08734A 35%,#087A50 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 26px rgba(52,245,155,.45)}
+h1 em.rec:after{content:"";position:absolute;left:-4px;right:-6px;bottom:.06em;height:.26em;background:linear-gradient(90deg,rgba(52,245,155,.95),rgba(52,245,155,.85));border-radius:6px;z-index:-1;transform:skewX(-8deg)}
+.glass{left:-150px;bottom: -44px;width:380px;padding:22px 26px}
+.glass .amt{font-size:58px}
+
+/* v12 Tasteful, Refined Champagne-Gold Luxury Accents */
+:root {
+  --gold-grad: linear-gradient(135deg, #E5C88B 0%, #C8A46B 52%, #A88446 100%);
+}
+.frame {
+  border: 2px solid #C8A46B !important;
+  box-shadow: 0 22px 54px -22px rgba(9,27,38,0.22) !important;
+}
+.glass {
+  border: 1.5px solid rgba(200,164,107,0.55) !important;
+}
+.ctacard {
+  border: 1.5px solid rgba(200,164,107,0.65) !important;
+}
+.ctacard a.btn, .ctaband a.btn {
+  background: var(--gold-grad) !important;
+  color: #091B26 !important;
+  border: none !important;
+}
+.b.feature, .a.hero7 {
+  border: 1.5px solid rgba(200,164,107,0.6) !important;
+}
+footer {
+  border-top: 1.5px solid rgba(200,164,107,0.5) !important;
+}
+
+
+/* payment + contact links */
+a.btn,a.ghost,a.b2{text-decoration:none;cursor:pointer}
+a.b2{display:block;color:inherit}
+.pay-direct{margin:30px auto 0;max-width:760px;text-align:center;padding:26px 28px;border:1px solid rgba(200,164,107,.45);border-radius:24px;background:#fff}
+.pay-direct .pd-t{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A8844C}
+.pay-direct .pd-b{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.pay-direct .pd-n{margin-top:14px;font-size:13.5px;color:#33454E}
+.pay-direct .pd-n a,.ctacard .small a,footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+html{scroll-behavior:smooth}
+
+/* Draft upgrades: neon green accent and responsive layout */
+html,body{width:100%;min-width:0}
+body{overflow-x:clip}
+.wrap,header .wrap{width:min(1200px,calc(100% - 80px))}
+header .wrap{gap:22px;padding:16px 0}
+.brandlink{text-decoration:none;flex-shrink:0}
+.brand{gap:12px}
+.mk{width:56px;height:56px}
+.bn{font-size:37px}
+.bt{font-size:10px;letter-spacing:.12em;margin-top:6px}
+nav.links{gap:20px;font-size:14px;align-self:center;padding:0;margin-left:auto}
+nav.links a{white-space:nowrap;text-decoration:none;color:#1E3039}
+nav.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{background:#34F59B;color:#091B26;box-shadow:0 12px 26px -14px rgba(8,122,80,.65)}
+.btn.sm{padding:13px 18px;font-size:11px;letter-spacing:.04em;background:#34F59B;box-shadow:none}
+.btn,.ghost{justify-content:center;text-align:center;line-height:1.4}
+.ghost{background:#fff;border-color:#B7C9C0}
+:focus-visible{outline:3px solid #08734A;outline-offset:4px}
+.hero .wrap{grid-template-columns:1.12fr .88fr;gap:48px;padding:60px 0 62px}
+.pill{padding:9px 17px;gap:11px;font-size:11px;letter-spacing:.09em;line-height:1.4}
+.pill i{flex:none;width:8px;height:8px}
+h1{font-size:76px;line-height:.99;margin:24px 0}
+h1 em.rec{background:#34F59B;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#091B26;color:#091B26;text-shadow:none;padding:0 12px 6px 6px;border-radius:8px;line-height:1.12}
+h1 em.rec:after{display:none}
+.lead{font-size:17px;max-width:610px;font-weight:400}
+.acts{flex-wrap:wrap;margin-top:30px}
+.micro{flex-wrap:wrap;gap:10px 20px;margin-top:25px}
+.photo{min-width:0}
+.frame{height:auto;aspect-ratio:4/3}
+.arch{right:-14px;top:-14px;width:160px;height:160px}
+.glass{position:relative;left:auto;bottom:auto;width:100%;margin-top:16px;padding:18px 22px;background:#091B26;border:1px solid #091B26!important;border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;color:#fff}
+.glass .lbl{color:#34F59B;font-size:11px;letter-spacing:.12em}
+.glass .sub{color:#fff;font-size:15px;margin-top:4px}
+.glass .price{font-family:'Cormorant Garamond',serif;font-size:36px;line-height:1;color:#34F59B;white-space:nowrap}
+.strip .wrap{gap:30px;padding:24px 0}
+.pms{gap:18px}
+.pms span{font-size:21px}
+section{padding:74px 0}
+.shead{gap:32px;margin-bottom:34px}
+.shead h2{font-size:52px;line-height:1.04}
+.shead p{font-weight:400}
+.shead.center p{max-width:700px}
+.free-check{background:#091B26;color:#fff}
+.free-check .eb,.ctacard .eb{color:#34F59B!important}
+.free-check h2{color:#fff}
+.free-check .shead h2 em,.ctacard h2 em{color:#34F59B}
+.free-check .shead p{color:#D0DCD6;max-width:440px}
+.check-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.check-card{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.045);border-radius:22px;padding:29px}
+.numlabel{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#34F59B;color:#091B26;font-weight:700;font-size:14px;margin-bottom:18px}
+.check-card h3{font-size:31px;line-height:1.08;margin-bottom:12px}
+.check-card p{font-size:15px;line-height:1.7;color:#D0DCD6}
+.data-panel{margin-top:20px;background:#fff;color:#091B26;border-radius:22px;padding:32px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.data-panel h3{font-size:30px;line-height:1.1;margin-bottom:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+.tags span{background:#E7FCEF;border:1px solid #B8F3D5;border-radius:999px;padding:7px 12px;font-size:13px;color:#153D2D;font-weight:500}
+.data-panel p{font-size:14px;line-height:1.65;color:#46565F}
+.data-panel p+p{margin-top:12px}
+.data-panel a,.inline,.policy a{color:#075E3E;text-decoration:underline;text-underline-offset:3px}
+.data-action{border-left:1px solid #E2E9E4;padding-left:36px;text-align:center}
+.data-action a.btn{background:#091B26;color:#fff;text-decoration:none;box-shadow:none;width:100%}
+.data-action .after{margin-top:13px;font-size:13px}
+.bento{grid-template-rows:none;grid-auto-rows:minmax(200px,auto)}
+.b{overflow:visible}
+.b h3{padding-top:14px}
+.b .ico,.a .ico{flex-shrink:0}
+.b.feature,.a.hero7{border-color:rgba(52,245,155,.75)!important}
+.b.feature .top{margin-bottom:26px}
+.rep .mini{margin:22px 0 10px}
+.seg h3{font-size:30px;line-height:1.08}
+.seg ul{line-height:1.55;position:relative;z-index:1}
+.seg li+li{margin-top:11px}
+.seg .no{color:#08734A}
+.also{margin-top:22px;padding:23px 28px;background:#fff;border:1px solid #E3EADB;border-radius:18px;font-size:15px;line-height:1.7;color:#46565F}
+.also strong{color:#091B26}
+.example-label{display:inline-block;background:#FFF5DD;color:#6D501B;border:1px solid #E5CF9E;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.ex-panel{border:1px solid #E3EADB;border-radius:26px;overflow:hidden;background:#fff}
+.ex-top{background:#F6F8F5;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid #E3EADB}
+.ex-top h3{font-size:32px;margin-top:12px;line-height:1.1}
+.ex-top p{font-size:14px;line-height:1.6;color:#46565F;margin-top:8px;max-width:800px}
+.ex-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:30px 32px}
+.ex-steps h3{font-size:27px;margin-bottom:8px}
+.ex-steps p{font-size:14px;line-height:1.65;color:#46565F}
+.ex-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.ex-table th{text-align:left;background:#091B26;color:#fff;font-weight:600;padding:15px 20px}
+.ex-table td{padding:16px 20px;border-bottom:1px solid #E6EBDF;vertical-align:top}
+.ex-table tr>*:first-child{padding-left:32px}
+.ex-table tr>*:last-child{padding-right:32px}
+.ex-table .rightnum{text-align:right;white-space:nowrap}
+.ex-table tfoot td{font-weight:700;background:#F6F8F5}
+.ex-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:24px 32px 0}
+.sum{border:1px solid #E3EADB;border-radius:16px;padding:18px 22px}
+.sum strong{display:block;font-family:'Cormorant Garamond',serif;font-size:39px;font-weight:600;line-height:1.1}
+.sum span{display:block;font-size:13px;color:#46565F;margin-top:5px}
+.sum.good{background:#E7FCEF;border-color:#A8F0CC}
+.ex-foot{padding:18px 32px 28px;font-size:13px;line-height:1.65;color:#46565F}
+.ab{grid-template-rows:none;grid-auto-rows:minmax(225px,auto)}
+.a h3{padding-top:14px}
+.a .num{color:#526D5D}
+.a.dark .num{color:#B8FCD9}
+.a.hero7 .top{margin-bottom:26px}
+.pc .who{padding:0;background:none;font-size:14px;line-height:1.5}
+.price-line{font-family:'Cormorant Garamond',serif;font-size:56px;line-height:1.1;margin:20px 0 0;font-weight:600}
+.price-line small{font-family:Inter,sans-serif;font-size:14px;font-weight:400;letter-spacing:0}
+.billing{font-size:13px;margin-top:6px;color:#5E6B72}
+.pc.hot .billing{color:#D0DCD6}
+.pc ul{line-height:1.6}
+.pc li+li{margin-top:11px}
+.pc a.b2{color:inherit;line-height:1.5}
+.pc.hot a.b2{background:#34F59B;color:#091B26;border:1px solid #34F59B}
+.pnote{line-height:1.7}
+.trust-card{background:linear-gradient(135deg,#F0FEF7,#fff);border:1px solid #CDEEDD;border-radius:26px;padding:42px 46px;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center}
+.trust-card h2{font-size:46px;line-height:1.05;margin:10px 0 14px}
+.trust-card p{font-size:15px;line-height:1.7;color:#46565F;max-width:790px}
+.ctacard{padding:54px 60px;grid-template-columns:1.25fr .75fr}
+.ctacard h2{font-size:54px}
+.ctacard a.btn,.ctaband a.btn{background:#34F59B!important;color:#091B26!important}
+.ctacard .small a{color:#fff}
+footer li a{overflow-wrap:anywhere}
+.fb{gap:16px;flex-wrap:wrap;align-items:center}
+.privacy-hero{background:radial-gradient(900px 500px at 0% 0%,rgba(52,245,155,.24),transparent 75%),#fff;border-bottom:1px solid #E8ECE4;padding:62px 0 54px}
+.privacy-hero h1{font-size:70px;line-height:1.02;max-width:960px;margin:20px 0}
+.back{font-size:13px;text-decoration:none;color:#075E3E;font-weight:600}
+.policy{max-width:1000px;padding-top:44px;padding-bottom:76px}
+.policy-intro{background:#091B26;color:#fff;border-radius:22px;padding:28px 32px;font-size:17px;line-height:1.7;margin-bottom:20px}
+.policy article{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:28px 0;border-bottom:1px solid #E6EBDF}
+.policy article:last-of-type{border-bottom:0}
+.policy .pn{font-family:'Cormorant Garamond',serif;font-size:36px;line-height:1;color:#08734A}
+.policy h2{font-size:35px;line-height:1.1;margin-bottom:12px;color:#091B26}
+.policy p{font-size:16px;line-height:1.75;color:#3E5059}
+.policy p+p{margin-top:12px}
+.contact-box{background:#F0FEF7;border:1px solid #CDEEDD;border-radius:18px;padding:22px 24px;margin-top:16px;line-height:1.8;font-size:15px;overflow-wrap:anywhere}
+.policy-actions{margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
+
+@media(max-width:1100px){
+ header .wrap{flex-wrap:wrap;gap:12px;padding:14px 0}
+ nav.links{order:3;width:100%;justify-content:space-between;border-top:1px solid #E8ECE4;padding-top:12px;gap:12px}
+ .hero .wrap{grid-template-columns:1fr}
+ .photo{max-width:680px;width:100%}
+ .bento,.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto}
+ .bento .b,.ab .a{grid-column:auto;grid-row:auto;min-height:210px}
+ .bento .b.feature,.ab .a.hero7{grid-column:1/-1;min-height:300px}
+ .pg{grid-template-columns:1fr;max-width:650px;margin:auto}
+ .ctacard{grid-template-columns:1fr;padding:44px}
+ .ctacard .right{text-align:left}
+}
+@media(max-width:760px){
+ .wrap,header .wrap{width:calc(100% - 36px)}
+ header .wrap{gap:14px}
+ .brandlink{flex:1}
+ .brand{gap:10px}
+ .mk{width:44px;height:44px}
+ .bn{font-size:32px}
+ .bt{font-size:9px;letter-spacing:.08em;margin-top:4px}
+ header .btn.sm{display:none}
+ nav.links{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:13px}
+ nav.links a:nth-child(5){grid-column:auto}
+ nav.links a{padding:5px 0}
+ .hero .wrap{padding:40px 0 44px;gap:34px}
+ .pill{font-size:10px;letter-spacing:.05em;padding:9px 13px;border-radius:18px}
+ h1,.privacy-hero h1{font-size:48px;line-height:1.04;margin-top:20px;margin-bottom:20px}
+ .lead{font-size:16px}
+ .acts{flex-direction:column;align-items:stretch;gap:10px}
+ .acts .btn,.acts .ghost{width:100%;padding:14px 16px}
+ .arch{display:none}
+ .frame{border-radius:18px}
+ .tag2{display:none}
+ .glass{padding:15px 16px;margin-top:12px;border-radius:14px}
+ .strip .wrap{grid-template-columns:1fr;gap:16px;padding:25px 0}
+ .strip .k{white-space:normal}
+ .pms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+ .pms span{font-size:18px}
+ section{padding:48px 0}
+ .shead{display:block;margin-bottom:28px}
+ .shead h2{font-size:40px;line-height:1.06}
+ .shead p,.free-check .shead p,.shead.center p{max-width:none;margin-top:16px}
+ .shead br{display:none}
+ .check-grid,.bento,.ab,.segs{grid-template-columns:minmax(0,1fr)}
+ .bento .b,.ab .a,.bento .b.feature,.ab .a.hero7{grid-column:1;grid-row:auto;min-height:0}
+ .check-card{padding:24px}
+ .data-panel{grid-template-columns:1fr;gap:24px;padding:23px}
+ .data-panel h3{font-size:28px}
+ .data-action{border-left:0;border-top:1px solid #E2E9E4;padding:24px 0 0}
+ .b{padding:24px}
+ .b.feature{padding:26px}
+ .b.feature h3,.a.hero7 h3{font-size:36px}
+ .a{padding:24px}
+ .a.hero7{padding:26px}
+ .a.hero7 .big{font-size:150px;bottom:-40px;right:0}
+ .also{padding:22px}
+ .ex-top{padding:23px 20px;align-items:flex-start;flex-direction:column}
+ .ex-top h3{font-size:29px}
+ .ex-steps{grid-template-columns:1fr;gap:22px;padding:24px 20px}
+ .ex-table,.ex-table tbody,.ex-table tfoot,.ex-table tr,.ex-table td{display:block;width:100%}
+ .ex-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .ex-table tr{padding:16px 20px;border-bottom:1px solid #E6EBDF}
+ .ex-table tr>td{padding:3px 0;border:0}
+ .ex-table tr>td:first-child{font-weight:600;margin-bottom:8px}
+ .ex-table tr>td:not(:first-child){display:flex;justify-content:space-between;gap:12px;text-align:right}
+ .ex-table td:not(:first-child):before{content:attr(data-label);font-weight:400;color:#5E6B72;text-align:left}
+ .ex-table tfoot tr{background:#F6F8F5}
+ .ex-summary{grid-template-columns:1fr;padding:20px 20px 0}
+ .sum{display:flex;align-items:center;gap:16px;padding:14px 16px}
+ .sum strong{min-width:118px;font-size:35px}
+ .sum span{margin:0}
+ .ex-foot{padding:18px 20px 24px}
+ .pc{padding:28px 24px}
+ .trust-card{grid-template-columns:1fr;padding:28px 24px;gap:24px}
+ .trust-card h2{font-size:38px}
+ .ctaband{padding-bottom:48px}
+ .ctacard{padding:34px 24px;border-radius:22px;gap:26px}
+ .ctacard h2{font-size:41px}
+ .ctacard h2 br{display:none}
+ .ctacard .btn{width:100%;padding:15px 14px;font-size:12px}
+ .fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}
+ .fg>div:first-child{grid-column:1/-1}
+ .fg>div:nth-child(4){grid-column:1/-1}
+ footer{padding:40px 0 26px}
+ .fb{flex-direction:column;align-items:flex-start;gap:12px;line-height:1.6}
+ .steps{gap:14px}
+ .privacy-hero{padding:36px 0}
+ .policy{padding-top:28px;padding-bottom:48px}
+ .policy-intro{padding:23px;font-size:16px;margin-bottom:4px}
+ .policy article{grid-template-columns:1fr;gap:10px;padding:26px 0}
+ .policy h2{font-size:31px}
+}
+@media(max-width:1100px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Visual review fixes */
+.pc h3{line-height:1.1}
+.pc .who{min-height:21px}
+.pc li{padding-left:22px;position:relative}
+.pc li:before{position:absolute;left:0}
+.pc{align-self:stretch}
+.check-next{margin-top:24px;text-align:center;color:#D0DCD6;font-size:15px;line-height:1.7}
+.check-next a{color:#34F59B;text-underline-offset:3px}
+.policy-actions a.btn,.policy-actions a.ghost{color:#091B26;text-decoration:none}
+.policy{max-width:none}
+.policy article p{max-width:1000px}
+.ctacard .small{color:#E6ECEF}
+.st .n{background:#091B26;color:#34F59B;display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:16px;font-size:36px}
+@media(min-width:1101px){
+ .hero .wrap{grid-template-columns:1.2fr .8fr;gap:44px}
+ .hero .acts .btn,.hero .acts .ghost{padding:13px 18px;font-size:12px;letter-spacing:.035em;white-space:nowrap}
+ .pc h3{min-height:42px}
+}
+@media(max-width:760px){
+ nav.links{grid-template-columns:repeat(5,auto);justify-content:space-between;gap:2px;font-size:12px}
+ nav.links a{padding:5px 0;letter-spacing:-.01em}
+ .pms{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:flex-start}
+ .pms span{font-size:19px;white-space:nowrap}
+ .glass .sub{font-size:15px}
+}
+@media(max-width:359px){
+ nav.links{grid-template-columns:repeat(3,1fr)}
+}
+</style></head><!-- Unpublished draft for owner approval -->
+<body>
+<header><div class="wrap"><a href="index.html" class="brandlink" aria-label="ClaimMed Co home"><div class="brand"><svg class="mk" viewBox="0 0 64 64"><defs>
+<linearGradient id="obsn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12303F"/><stop offset=".55" stop-color="#091B26"/><stop offset="1" stop-color="#050F16"/></linearGradient>
+<linearGradient id="gln" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#A8844C"/><stop offset=".5" stop-color="#E7D3AD"/><stop offset="1" stop-color="#C8A46B"/></linearGradient>
+<linearGradient id="bvn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="mn"><rect width="64" height="64" fill="#fff"/><rect x="28.2" y="12" width="7.6" height="25" rx="1.2" fill="#000"/><rect x="19.5" y="20.7" width="25" height="7.6" rx="1.2" fill="#000"/></mask></defs>
+<path d="M32 2.5 L59 11.2 V31.5 C59 46.6 47.6 57.6 32 62.2 C16.4 57.6 5 46.6 5 31.5 V11.2 Z" fill="#FFFFFF" mask="url(#mn)"/>
+<path d="M32 2.5 L59 11.2 V31.5 C59 46.6 47.6 57.6 32 62.2 C16.4 57.6 5 46.6 5 31.5 V11.2 Z" fill="url(#bvn)" mask="url(#mn)"/>
+<g mask="url(#mn)"><path d="M32 2.5 L59 11.2 V31.5 C59 46.6 47.6 57.6 32 62.2 C16.4 57.6 5 46.6 5 31.5 V11.2 Z" fill="url(#obsn)"/></g>
+<path d="M32 6.6 L55.3 14.1 V31.5 C55.3 44.4 45.6 53.9 32 58.1 C18.4 53.9 8.7 44.4 8.7 31.5 V14.1 Z" fill="none" stroke="rgba(231,211,173,.55)" stroke-width=".9"/>
+<path d="M24.5 43.2 L31.2 50 L48.5 32.2" fill="none" stroke="#F8F7F4" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24.5 43.2 L31.2 50 L48.5 32.2" fill="none" stroke="url(#gln)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bn">ClaimMed <span>Co.</span></div><div class="bt">Allied Health &amp; Dental Billing</div></div></div></a><nav class="links" aria-label="Main"><a href="index.html#free-check">Free Check</a><a href="index.html#services">Services</a><a href="index.html#who">Who We Help</a><a href="index.html#pricing">Pricing</a><a href="privacy.html">Privacy</a></nav><a class="btn sm" href="mailto:hello@claimmedco.com?subject=Free%20Rejected%20Claims%20Check">Free Rejected Claims Check</a></div></header>
+
+<div class="privacy-hero"><div class="wrap">
+ <a class="back" href="index.html">← Back to home</a>
+ <div class="eb" style="margin-top:28px">Privacy commitments</div>
+ <h1>How we handle your clinic<br>and patient data</h1>
+ <p class="lead">A plain-English guide for clinics considering or working with ClaimMed Co.</p>
+</div></div>
+<main class="wrap policy">
+ <div class="policy-intro">Your patients trust your clinic with their information. We want you to know what we ask for, how we access it and what you can ask us to do with it.</div>
+
+ <article><div class="pn">01</div><div><h2>Australian privacy law</h2>
+ <p>We commit to handling personal information under the Australian Privacy Act 1988 (Cth) and the Australian Privacy Principles. We use clinic and patient information for the billing and administration work the clinic has asked us to do.</p></div></article>
+
+ <article><div class="pn">02</div><div><h2>We ask only for what we need</h2>
+ <p>We request the minimum information needed and ask for de-identified data wherever possible. For the free Rejected Claims Check, please send only item numbers, rejection or reason codes, amounts, dates and the fund name.</p>
+ <p>Do not include patient names, Medicare numbers, clinical notes or other details that could identify a patient. If identifying information arrives by mistake, tell us at <a href="mailto:hello@claimmedco.com?subject=Privacy%20enquiry">hello@claimmedco.com</a> so we can discuss removing it.</p></div></article>
+
+ <article><div class="pn">03</div><div><h2>Your clinic controls access</h2>
+ <p>If you choose paid support and we need access to your practice software, we access it through your clinic’s own practice software logins. Your clinic decides what access to give us and can change or revoke that access at any time. The free check does not require access to your practice software.</p>
+ <p>We use that access only to carry out the work agreed with your clinic.</p></div></article>
+
+ <article><div class="pn">04</div><div><h2>We do not sell or share your data</h2>
+ <p>We do not sell or share your clinic or patient data. We do not use it for advertising or pass it to other businesses.</p></div></article>
+
+ <article><div class="pn">05</div><div><h2>Deleting or returning your data</h2>
+ <p>At the end of an engagement, we delete or return your clinic and patient data when you ask us to. Email us to say whether you would like it deleted or returned. Your clinic can also revoke our access to its practice software.</p>
+ <p>If you only send an export for the free check, you can also ask us to delete or return it.</p></div></article>
+
+ <article><div class="pn">06</div><div><h2>Contact us about privacy</h2>
+ <p>For questions, to request access to or correction of your information, or to raise a privacy concern, contact Tuğba Korkmaz at ClaimMed Co. Please do not include patient details in your initial enquiry.</p>
+ <div class="contact-box"><strong>ClaimMed Co</strong><br>Tuğba Korkmaz · ABN 35 885 771 401<br>Melbourne, Victoria, Australia<br><a href="mailto:hello@claimmedco.com?subject=Privacy%20enquiry">hello@claimmedco.com</a> · <a href="https://claimmedco.com">claimmedco.com</a></div>
+ <p style="margin-top:14px">If you are a patient, you can also raise your concern with the clinic that provided your care.</p>
+ </div></article>
+ <div class="policy-actions"><a class="btn" href="index.html#free-check">Back to the free check</a><a class="ghost" href="index.html">Return to homepage</a></div>
+</main>
+
+<footer><div class="wrap"><div class="fg">
+ <div><div class="brand"><svg class="mk" viewBox="0 0 64 64"><defs>
+<linearGradient id="obsf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12303F"/><stop offset=".55" stop-color="#091B26"/><stop offset="1" stop-color="#050F16"/></linearGradient>
+<linearGradient id="glf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#A8844C"/><stop offset=".5" stop-color="#E7D3AD"/><stop offset="1" stop-color="#C8A46B"/></linearGradient>
+<linearGradient id="bvf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="mf"><rect width="64" height="64" fill="#fff"/><rect x="28.2" y="12" width="7.6" height="25" rx="1.2" fill="#000"/><rect x="19.5" y="20.7" width="25" height="7.6" rx="1.2" fill="#000"/></mask></defs>
+<path d="M32 2.5 L59 11.2 V31.5 C59 46.6 47.6 57.6 32 62.2 C16.4 57.6 5 46.6 5 31.5 V11.2 Z" fill="#FFFFFF" mask="url(#mf)"/>
+<path d="M32 2.5 L59 11.2 V31.5 C59 46.6 47.6 57.6 32 62.2 C16.4 57.6 5 46.6 5 31.5 V11.2 Z" fill="url(#bvf)" mask="url(#mf)"/>
+<g mask="url(#mf)"><path d="M32 2.5 L59 11.2 V31.5 C59 46.6 47.6 57.6 32 62.2 C16.4 57.6 5 46.6 5 31.5 V11.2 Z" fill="url(#obsf)"/></g>
+<path d="M32 6.6 L55.3 14.1 V31.5 C55.3 44.4 45.6 53.9 32 58.1 C18.4 53.9 8.7 44.4 8.7 31.5 V14.1 Z" fill="none" stroke="rgba(231,211,173,.55)" stroke-width=".9"/>
+<path d="M24.5 43.2 L31.2 50 L48.5 32.2" fill="none" stroke="#F8F7F4" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24.5 43.2 L31.2 50 L48.5 32.2" fill="none" stroke="url(#glf)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="bn">ClaimMed <span>Co.</span></div><div class="bt">Allied Health &amp; Dental Billing</div></div></div><p style="margin-top:16px;line-height:1.7;max-width:340px">Billing and clinic admin for Australian physio, osteo, chiro, podiatry and dental clinics. We also support GP and specialist clinics.</p></div>
+ <div><h4>Services</h4><ul><li><a href="index.html#free-check">Free Rejected Claims Check</a></li><li><a href="index.html#services">All services</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="index.html#example">Illustrative example</a></li></ul></div>
+ <div><h4>Your data</h4><ul><li><a href="privacy.html">How we handle your clinic and patient data</a></li><li><a href="index.html#who">Who we help</a></li></ul></div>
+ <div><h4>Contact</h4><ul><li><a href="mailto:hello@claimmedco.com">hello@claimmedco.com</a></li><li><a href="https://claimmedco.com">claimmedco.com</a></li><li>Melbourne, Victoria</li></ul></div>
+ </div><div class="fb"><span>© 2027 ClaimMed Co · Tuğba Korkmaz · ABN 35 885 771 401</span><span>Not registered for GST · No GST charged</span><a href="privacy.html">Privacy</a></div></div></footer>
+</body></html>
